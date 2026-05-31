@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Portal</title>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-image: url('images/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            background-color: black;
+            padding: 10px;
+            margin: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background-color: gray;
+            color: white;
+        }
+
+        #welcomeBanner {
+            background-color: blue;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        #welcomeBanner h2 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+            display: inline-block;
+            padding: 4px 10px;
+        }
+
+        section {
+            padding: 40px 50px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .event-img {
+            width: 100%;
+            max-width: 320px;
+            height: 210px;
+            border: 3px solid black;
+            cursor: pointer;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        table {
+            width: 100%;
+            margin: 20px auto 0;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        td {
+            width: 33.33%;
+            padding: 18px 14px;
+            text-align: center;
+            vertical-align: top;
+        }
+
+        caption {
+            font-weight: bold;
+            margin-bottom: 14px;
+            font-size: 28px;
+        }
+
+        form {
+            max-width: 500px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            align-items: center;
+            gap: 12px;
+        }
+
+        form label {
+            font-weight: bold;
+            margin: 0;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: gray;
+        }
+
+        #findNearbyBtn {
+            background-color: #0b5ed7;
+            padding: 12px 24px;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(11, 94, 215, 0.25);
+        }
+
+        #findNearbyBtn:hover {
+            background-color: #0849a6;
+        }
+
+        output {
+            margin-top: 10px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+
+    <script>
+        function validatePhone(input) {
+            let phone = input.value;
+            console.log("Validating phone number:", phone);
+            if (!/^[0-9]{10}$/.test(phone)) {
+                alert("Invalid phone number (must be 10 digits)");
+            }
+        }
+
+        function showFee(select) {
+            let fees = {
+                "Music Festival": 100,
+                "Workshop": 200,
+                "Sports Meet": 150,
+                "Food Fair": 120,
+                "Art Exhibition": 180,
+                "Community Meetup": 90
+            };
+            let val = select.value;
+            document.getElementById("fee").innerText =
+                val ? "Event Fee: Rs " + fees[val] : "";
+            console.log("Selected event:", val, "Fee:", fees[val]);
+        }
+
+        function confirmSubmit() {
+            document.getElementById("msg").value = "Registration Successful!";
+            if (window.__registrationIsDirty) {
+                window.__registrationIsDirty(false);
+            }
+            console.log("Registration submitted");
+        }
+
+        function enlargeImage(img) {
+            img.style.width = img.style.width === "300px" ? "200px" : "300px";
+            console.log("Image toggled:", img.alt);
+        }
+
+        function countChars(textarea, targetId) {
+            document.getElementById(targetId).innerText =
+                textarea.value.length + " characters";
+            console.log("Character count:", textarea.value.length);
+        }
+
+        function videoReady() {
+            document.getElementById("videoStatus").textContent = "Video ready to play";
+            console.log("Video ready to play");
+        }
+
+        function updatePreview(eventName) {
+            const previews = {
+                "Music Festival": {
+                    img: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&h=400&fit=crop",
+                    video: "vedios/Music festival.mp4"
+                },
+                "Workshop": {
+                    img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
+                    video: "vedios/Workshop.mp4"
+                },
+                "Sports Meet": {
+                    img: "https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&h=400&fit=crop",
+                    video: "vedios/Sports_community.mp4"
+                },
+                "Food Fair": {
+                    img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&h=400&fit=crop",
+                    video: "vedios/Food fest.mp4"
+                },
+                "Art Exhibition": {
+                    img: "https://images.unsplash.com/photo-1531243269054-5ebf6f34081e?w=600&h=400&fit=crop",
+                    video: "vedios/Art Exhibition.mp4"
+                },
+                "Community Meetup": {
+                    img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop",
+                    video: "vedios/Community meet.mp4"
+                }
+            };
+
+            const previewDiv = document.getElementById("eventPreview");
+            const previewImg = document.getElementById("eventPreviewImg");
+            const promoVideo = document.getElementById("promoVideo");
+            const promoSource = document.getElementById("promoSource");
+
+            if (!eventName || !previews[eventName]) {
+                if (previewDiv) {
+                    previewDiv.style.display = "none";
+                }
+                return;
+            }
+
+            const info = previews[eventName];
+            if (previewImg) {
+                previewImg.src = info.img;
+            }
+            if (promoSource) {
+                promoSource.src = info.video;
+            }
+            if (promoVideo) {
+                promoVideo.load();
+                previewDiv.style.display = "block";
+                promoVideo.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("registrationForm");
+            let isDirty = false;
+
+            if (form) {
+                form.addEventListener("input", function () {
+                    isDirty = true;
+                });
+                form.addEventListener("submit", function () {
+                    isDirty = false;
+                });
+                window.addEventListener("beforeunload", function (e) {
+                    if (isDirty) {
+                        e.preventDefault();
+                        e.returnValue = "";
+                    }
+                });
+                window.__registrationIsDirty = function (v) {
+                    isDirty = v;
+                };
+            }
+
+            const eventSelect = document.getElementById("eventTypeSelect");
+            const clearBtn = document.getElementById("clearPrefsBtn");
+
+            if (eventSelect) {
+                const pref = localStorage.getItem("preferredEvent");
+                if (pref) {
+                    eventSelect.value = pref;
+                    showFee(eventSelect);
+                    updatePreview(pref);
+                    console.log("Loaded preference:", pref);
+                }
+
+                eventSelect.addEventListener("change", function () {
+                    const val = eventSelect.value;
+                    if (val) {
+                        localStorage.setItem("preferredEvent", val);
+                        sessionStorage.setItem("lastSelected", val);
+                    } else {
+                        localStorage.removeItem("preferredEvent");
+                        sessionStorage.removeItem("lastSelected");
+                    }
+                    updatePreview(val);
+                    console.log("Preference changed:", val);
+                });
+            }
+
+            if (clearBtn) {
+                clearBtn.addEventListener("click", function () {
+                    localStorage.removeItem("preferredEvent");
+                    sessionStorage.clear();
+                    if (eventSelect) {
+                        eventSelect.value = "";
+                        showFee(eventSelect);
+                    }
+                    const status = document.getElementById("videoStatus");
+                    if (status) {
+                        status.textContent = "";
+                    }
+                    alert("Preferences cleared (localStorage and sessionStorage).");
+                    console.log("Preferences cleared");
+                });
+            }
+
+            const fbForm = document.getElementById("feedbackForm");
+            if (fbForm) {
+                fbForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const name = document.getElementById("fbName").value || "Anonymous";
+                    const rating = document.getElementById("fbRating").value;
+                    const message = document.getElementById("fbMessage").value || "";
+                    const fbAck = document.getElementById("fbAck");
+                    try {
+                        const all = JSON.parse(localStorage.getItem("feedbacks") || "[]");
+                        all.push({ name: name, rating: rating, message: message, ts: Date.now() });
+                        localStorage.setItem("feedbacks", JSON.stringify(all));
+                        if (fbAck) {
+                            fbAck.textContent = "Thanks for your feedback!";
+                        }
+                        fbForm.reset();
+                        document.getElementById("feedbackCharCount").textContent = "0 characters";
+                        console.log("Feedback saved");
+                        setTimeout(() => {
+                            if (fbAck) {
+                                fbAck.textContent = "";
+                            }
+                        }, 4000);
+                    } catch (err) {
+                        if (fbAck) {
+                            fbAck.textContent = "Error saving feedback.";
+                        }
+                        console.log("Feedback error:", err);
+                    }
+                });
+            }
+
+            const findBtn = document.getElementById("findNearbyBtn");
+            const geoStatus = document.getElementById("geoStatus");
+            const coordsOut = document.getElementById("coords");
+            const nearestOut = document.getElementById("nearestEvent");
+
+            const eventsList = [
+                { name: "Music Festival", lat: 12.9716, lon: 77.5946 },
+                { name: "Workshop", lat: 12.2958, lon: 76.6394 },
+                { name: "Sports Meet", lat: 11.0168, lon: 76.9558 }
+            ];
+
+            function toRad(deg) {
+                return deg * Math.PI / 180;
+            }
+
+            function haversine(lat1, lon1, lat2, lon2) {
+                const R = 6371;
+                const dLat = toRad(lat2 - lat1);
+                const dLon = toRad(lon2 - lon1);
+                const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+                const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                return R * c;
+            }
+
+            function findNearest(lat, lon) {
+                let best = null;
+                for (const ev of eventsList) {
+                    const d = haversine(lat, lon, ev.lat, ev.lon);
+                    if (!best || d < best.distance) {
+                        best = { event: ev, distance: d };
+                    }
+                }
+                return best;
+            }
+
+            function onGeoSuccess(pos) {
+                const lat = pos.coords.latitude.toFixed(6);
+                const lon = pos.coords.longitude.toFixed(6);
+                coordsOut.textContent = `Coordinates: ${lat}, ${lon}`;
+                geoStatus.textContent = "Location found";
+                const nearest = findNearest(parseFloat(lat), parseFloat(lon));
+                if (nearest) {
+                    nearestOut.textContent = `Nearest event: ${nearest.event.name} (${nearest.distance.toFixed(2)} km)`;
+                } else {
+                    nearestOut.textContent = "No events available";
+                }
+                findBtn.disabled = false;
+                console.log("Geolocation success:", lat, lon, nearestOut.textContent);
+            }
+
+            function onGeoError(err) {
+                findBtn.disabled = false;
+                switch (err.code) {
+                    case err.PERMISSION_DENIED:
+                        geoStatus.textContent = "Permission denied: Allow location access to find nearby events.";
+                        break;
+                    case err.POSITION_UNAVAILABLE:
+                        geoStatus.textContent = "Location unavailable.";
+                        break;
+                    case err.TIMEOUT:
+                        geoStatus.textContent = "Location request timed out. Try again.";
+                        break;
+                    default:
+                        geoStatus.textContent = "Error obtaining location.";
+                }
+                console.log("Geolocation error:", err);
+            }
+
+            if (findBtn) {
+                findBtn.addEventListener("click", function () {
+                    if (!("geolocation" in navigator)) {
+                        geoStatus.textContent = "Geolocation not supported by your browser.";
+                        return;
+                    }
+                    geoStatus.textContent = "Requesting location...";
+                    coordsOut.textContent = "";
+                    nearestOut.textContent = "";
+                    findBtn.disabled = true;
+                    const options = { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 };
+                    console.log("Geolocation request started");
+                    navigator.geolocation.getCurrentPosition(onGeoSuccess, onGeoError, options);
+                });
+            }
+
+            console.log("Portal loaded");
+        });
+    </script>
+
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#register">Register</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="help.html" target="_blank">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main>
+        <div id="welcomeBanner">
+            <h2>Welcome Back, User!</h2>
+            <p>
+                Don't miss our
+                <span style="color: red; font-weight: bold;">
+                    Special Offer!
+                </span>
+            </p>
+        </div>
+
+        <section id="home">
+            <h2 class="highlight">Home</h2>
+            <p>Welcome to the Local Community Portal.</p>
+            <p>Our community has vibrant cultural programs, learning workshops, sports activities, and social meetups that bring residents together throughout the year.</p>
+            <p>This portal helps you stay informed, register quickly, and explore events happening near you.</p>
+        </section>
+
+        <section id="events">
+            <h2>Events</h2>
+            <p class="highlight">Explore past community events:</p>
+
+            <table>
+                <caption>Community Event Gallery</caption>
+
+                <tr>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&h=400&fit=crop"
+                            class="event-img" alt="Music Festival - live bands performing on stage" title="Music Festival"
+                            data-event="Music Festival" ondblclick="enlargeImage(this)">
+                        <p>Music Festival - live bands and local artists</p>
+                    </td>
+
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&h=400&fit=crop"
+                            class="event-img" alt="Food Fair - delicious street food spread" title="Food Fair" data-event="Food Fair"
+                            ondblclick="enlargeImage(this)">
+                        <p>Food Fair - tastes from around the city</p>
+                    </td>
+
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1531243269054-5ebf6f34081e?w=600&h=400&fit=crop"
+                            class="event-img" alt="Art Exhibition - gallery with paintings on walls" title="Art Exhibition"
+                            data-event="Art Exhibition" ondblclick="enlargeImage(this)">
+                        <p>Art Exhibition - local creators showcase</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&h=400&fit=crop"
+                            class="event-img" alt="Sports Meet - athletes running on track" title="Sports Meet" data-event="Sports Meet"
+                            ondblclick="enlargeImage(this)">
+                        <p>Sports Meet - community teams compete</p>
+                    </td>
+
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop"
+                            class="event-img" alt="Workshop - people collaborating at a table" title="Workshop" data-event="Workshop"
+                            ondblclick="enlargeImage(this)">
+                        <p>Workshop - hands-on learning sessions</p>
+                    </td>
+
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop"
+                            class="event-img" alt="Community Meetup - group of friends socializing" title="Community Meetup"
+                            data-event="Community Meetup" ondblclick="enlargeImage(this)">
+                        <p>Community Meetup - network and connect</p>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="eventPreview" style="text-align:center; margin-top:20px; display:none;">
+                <h3>Event Preview</h3>
+                <img id="eventPreviewImg" src="" alt="Event image"
+                    style="max-width:80%; height:auto; border:2px solid #333; display:block; margin:0 auto 12px;">
+                <video id="promoVideo" controls width="640" preload="metadata" oncanplay="videoReady()">
+                    <source id="promoSource" src="vedios/Music festival.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p id="videoStatus" style="font-weight:bold; color:green;"></p>
+            </div>
+
+            <div id="eventPreviewNote" style="text-align:center; margin-top:8px; color:#555; font-size:14px;">
+                <em>Select an event from the registration form to preview its image and promo video.</em>
+            </div>
+
+            <div id="geoSection" style="text-align:center; margin-top:20px;">
+                <h3>Find Nearby Events</h3>
+                <button type="button" id="findNearbyBtn">Find Events Near My Location</button>
+                <p id="geoStatus" style="font-weight:bold; color:blue; margin-top:8px;"></p>
+                <p id="coords" style="margin:4px 0;"></p>
+                <p id="nearestEvent" style="font-weight:bold; color:green;"></p>
+            </div>
+        </section>
+
+        <section id="register">
+            <h2 class="highlight">Event Registration</h2>
+
+            <form id="registrationForm" onsubmit="event.preventDefault();">
+                <div class="form-row">
+                    <label for="name">Name</label>
+                    <input id="name" type="text" placeholder="Enter your name" required autofocus>
+                </div>
+
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="phone">Phone Number</label>
+                    <input id="phone" type="text" placeholder="Enter phone number" onblur="validatePhone(this)" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="eventDate">Event Date</label>
+                    <input id="eventDate" type="date" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="eventTypeSelect">Event Type</label>
+                    <select id="eventTypeSelect" onchange="showFee(this)" required>
+                        <option value="">Select Event Type</option>
+                        <option>Music Festival</option>
+                        <option>Workshop</option>
+                        <option>Sports Meet</option>
+                        <option>Food Fair</option>
+                        <option>Art Exhibition</option>
+                        <option>Community Meetup</option>
+                    </select>
+                </div>
+
+                <p id="fee"></p>
+
+                <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+                    <button type="button" id="clearPrefsBtn">Clear Preferences</button>
+                </div>
+
+                <div class="form-row">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Enter your message" onkeyup="countChars(this, 'charCount')"></textarea>
+                </div>
+
+                <p id="charCount">0 characters</p>
+
+                <button type="button" onclick="confirmSubmit()">Register</button>
+
+                <output id="msg"></output>
+            </form>
+        </section>
+
+        <section id="feedback">
+            <h2>Feedback</h2>
+            <p>Please tell us about your experience or the event you attended.</p>
+            <form id="feedbackForm">
+                <input type="text" id="fbName" placeholder="Your name (optional)">
+                <label for="fbRating">Rating</label>
+                <select id="fbRating">
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Okay</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Bad</option>
+                </select>
+                <textarea id="fbMessage" placeholder="Your feedback" rows="4" onkeyup="countChars(this, 'feedbackCharCount')"></textarea>
+                <p id="feedbackCharCount">0 characters</p>
+                <button type="submit">Send Feedback</button>
+                <output id="fbAck" style="display:block; margin-top:8px; color:green;"></output>
+            </form>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Reach out to Praveen for support and queries.</p>
+            <p>Name: Praveen</p>
+            <p>Email: praveenpcse4@gmail.com</p>
+            <p>Mobile No: 9852152457</p>
+            <p>Address: House No 10</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer style="text-align:center; padding:15px; background-color:#f1f1f1;">
+        <p>&copy; 2026 Local City Council</p>
+    </footer>
+</body>
+
+</html>
