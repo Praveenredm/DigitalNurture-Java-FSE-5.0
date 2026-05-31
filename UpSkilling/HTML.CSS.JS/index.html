@@ -5,161 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Community Portal</title>
+    <link rel="stylesheet" href="style.css">
 
     <style>
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
-            font-family: Arial, sans-serif;
-            margin: 0;
             background-image: url('images/bg.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            background-color: black;
-            padding: 10px;
-            margin: 0;
-        }
-
-        nav a {
-            text-decoration: none;
-            background-color: white;
-            color: black;
-            padding: 8px 15px;
-            border-radius: 5px;
-        }
-
-        nav a:hover {
-            background-color: gray;
-            color: white;
-        }
-
-        #welcomeBanner {
-            background-color: blue;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        #welcomeBanner h2 {
-            font-size: 42px;
-            margin-bottom: 10px;
-        }
-
-        .highlight {
-            background-color: yellow;
-            font-weight: bold;
-            display: inline-block;
-            padding: 4px 10px;
-        }
-
-        section {
-            padding: 40px 50px;
-            border-bottom: 1px solid #ccc;
-        }
-
-        .event-img {
-            width: 100%;
-            max-width: 320px;
-            height: 210px;
-            border: 3px solid black;
-            cursor: pointer;
-            object-fit: cover;
-            border-radius: 8px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .event-img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        table {
-            width: 100%;
-            margin: 20px auto 0;
-            border-collapse: collapse;
-            table-layout: fixed;
-        }
-
-        td {
-            width: 33.33%;
-            padding: 18px 14px;
-            text-align: center;
-            vertical-align: top;
-        }
-
-        caption {
-            font-weight: bold;
-            margin-bottom: 14px;
-            font-size: 28px;
-        }
-
-        form {
-            max-width: 500px;
-            margin: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 130px 1fr;
-            align-items: center;
-            gap: 12px;
-        }
-
-        form label {
-            font-weight: bold;
-            margin: 0;
-        }
-
-        input,
-        select,
-        textarea,
-        button {
-            padding: 8px;
-            font-size: 14px;
-        }
-
-        button {
-            background-color: black;
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 8px;
-            padding: 10px 18px;
-            font-weight: bold;
-        }
-
-        button:hover {
-            background-color: gray;
-        }
-
-        #findNearbyBtn {
-            background-color: #0b5ed7;
-            padding: 12px 24px;
-            font-size: 16px;
-            box-shadow: 0 4px 12px rgba(11, 94, 215, 0.25);
-        }
-
-        #findNearbyBtn:hover {
-            background-color: #0849a6;
-        }
-
-        output {
-            margin-top: 10px;
-            font-weight: bold;
-            color: green;
         }
     </style>
 
@@ -470,7 +323,7 @@
 
     <!-- Main -->
     <main>
-        <div id="welcomeBanner">
+        <div id="mainHeader">
             <h2>Welcome Back, User!</h2>
             <p>
                 Don't miss our
@@ -481,10 +334,12 @@
         </div>
 
         <section id="home">
-            <h2 class="highlight">Home</h2>
-            <p>Welcome to the Local Community Portal.</p>
-            <p>Our community has vibrant cultural programs, learning workshops, sports activities, and social meetups that bring residents together throughout the year.</p>
-            <p>This portal helps you stay informed, register quickly, and explore events happening near you.</p>
+            <h2 class="highlight" style="color: red;">Home</h2>
+            <div class="news-article">
+                <p>Welcome to the Local Community Portal.</p>
+                <p>Our community has vibrant cultural programs, learning workshops, sports activities, and social meetups that bring residents together throughout the year.</p>
+                <p>This portal helps you stay informed, register quickly, and explore events happening near you.</p>
+            </div>
         </section>
 
         <section id="events">
@@ -495,21 +350,21 @@
                 <caption>Community Event Gallery</caption>
 
                 <tr>
-                    <td>
+                    <td class="eventCard">
                         <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&h=400&fit=crop"
                             class="event-img" alt="Music Festival - live bands performing on stage" title="Music Festival"
                             data-event="Music Festival" ondblclick="enlargeImage(this)">
                         <p>Music Festival - live bands and local artists</p>
                     </td>
 
-                    <td>
+                    <td class="eventCard">
                         <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&h=400&fit=crop"
                             class="event-img" alt="Food Fair - delicious street food spread" title="Food Fair" data-event="Food Fair"
                             ondblclick="enlargeImage(this)">
                         <p>Food Fair - tastes from around the city</p>
                     </td>
 
-                    <td>
+                    <td class="eventCard">
                         <img src="https://images.unsplash.com/photo-1531243269054-5ebf6f34081e?w=600&h=400&fit=crop"
                             class="event-img" alt="Art Exhibition - gallery with paintings on walls" title="Art Exhibition"
                             data-event="Art Exhibition" ondblclick="enlargeImage(this)">
@@ -518,21 +373,21 @@
                 </tr>
 
                 <tr>
-                    <td>
+                    <td class="eventCard">
                         <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&h=400&fit=crop"
                             class="event-img" alt="Sports Meet - athletes running on track" title="Sports Meet" data-event="Sports Meet"
                             ondblclick="enlargeImage(this)">
                         <p>Sports Meet - community teams compete</p>
                     </td>
 
-                    <td>
+                    <td class="eventCard">
                         <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop"
                             class="event-img" alt="Workshop - people collaborating at a table" title="Workshop" data-event="Workshop"
                             ondblclick="enlargeImage(this)">
                         <p>Workshop - hands-on learning sessions</p>
                     </td>
 
-                    <td>
+                    <td class="eventCard">
                         <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop"
                             class="event-img" alt="Community Meetup - group of friends socializing" title="Community Meetup"
                             data-event="Community Meetup" ondblclick="enlargeImage(this)">
@@ -541,27 +396,26 @@
                 </tr>
             </table>
 
-            <div id="eventPreview" style="text-align:center; margin-top:20px; display:none;">
+            <div id="eventPreview">
                 <h3>Event Preview</h3>
-                <img id="eventPreviewImg" src="" alt="Event image"
-                    style="max-width:80%; height:auto; border:2px solid #333; display:block; margin:0 auto 12px;">
+                <img id="eventPreviewImg" src="" alt="Event image">
                 <video id="promoVideo" controls width="640" preload="metadata" oncanplay="videoReady()">
                     <source id="promoSource" src="vedios/Music festival.mp4" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
-                <p id="videoStatus" style="font-weight:bold; color:green;"></p>
+                <p id="videoStatus"></p>
             </div>
 
-            <div id="eventPreviewNote" style="text-align:center; margin-top:8px; color:#555; font-size:14px;">
+            <div id="eventPreviewNote">
                 <em>Select an event from the registration form to preview its image and promo video.</em>
             </div>
 
-            <div id="geoSection" style="text-align:center; margin-top:20px;">
+            <div id="geoSection">
                 <h3>Find Nearby Events</h3>
                 <button type="button" id="findNearbyBtn">Find Events Near My Location</button>
-                <p id="geoStatus" style="font-weight:bold; color:blue; margin-top:8px;"></p>
-                <p id="coords" style="margin:4px 0;"></p>
-                <p id="nearestEvent" style="font-weight:bold; color:green;"></p>
+                <p id="geoStatus"></p>
+                <p id="coords"></p>
+                <p id="nearestEvent"></p>
             </div>
         </section>
 
@@ -604,7 +458,7 @@
 
                 <p id="fee"></p>
 
-                <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+                <div class="form-actions">
                     <button type="button" id="clearPrefsBtn">Clear Preferences</button>
                 </div>
 
@@ -637,7 +491,7 @@
                 <textarea id="fbMessage" placeholder="Your feedback" rows="4" onkeyup="countChars(this, 'feedbackCharCount')"></textarea>
                 <p id="feedbackCharCount">0 characters</p>
                 <button type="submit">Send Feedback</button>
-                <output id="fbAck" style="display:block; margin-top:8px; color:green;"></output>
+                <output id="fbAck" class="feedback-output"></output>
             </form>
         </section>
 
@@ -652,7 +506,7 @@
     </main>
 
     <!-- Footer -->
-    <footer style="text-align:center; padding:15px; background-color:#f1f1f1;">
+    <footer>
         <p>&copy; 2026 Local City Council</p>
     </footer>
 </body>
