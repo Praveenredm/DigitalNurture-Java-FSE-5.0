@@ -1,0 +1,23 @@
+# Node modules (VERY IMPORTANT)
+node_modules/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+.vscode/
+
+# Build folders
+dist/
+out/
+
+# Environment files
+.env
+
+# Optional: ignore specific folder
+# Module 1/Bootstrap5/node_modules/

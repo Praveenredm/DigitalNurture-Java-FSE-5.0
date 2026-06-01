@@ -4,6 +4,5 @@
     <mapping directory="$PROJECT_DIR$/.." vcs="Git" />
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/CoreJava" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/HTML" vcs="Git" />
   </component>
 </project>
