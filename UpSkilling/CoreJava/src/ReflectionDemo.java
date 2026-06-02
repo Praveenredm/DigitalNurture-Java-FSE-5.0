@@ -3,14 +3,12 @@ import java.lang.reflect.Parameter;
 
 public class ReflectionDemo {
 
-    // Added the greet method inside this class so it can be successfully invoked below
     public void greet(String name) {
         System.out.println("Hello, " + name + "! Welcome to Reflection.");
     }
 
     public static void main(String[] args) {
         try {
-            // FIXED: Removed "exercise.src." package prefix to match IntelliJ's output directory
             Class<?> cls = Class.forName("ReflectionDemo");
             System.out.println("Class Name: " + cls.getName());
 
